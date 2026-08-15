@@ -1,0 +1,96 @@
+{% extends 'salon/base.html' %}
+
+{% block content %}
+    <h1 class="mb-4">Dashboard</h1>
+
+    <!-- Stat Cards -->
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Appointments</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ appointment_count }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Services Offered</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ service_count }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Products in Stock</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ product_count }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Team Members</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ employee_count }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Upcoming Appointments</h6>
+        </div>
+        <div class="card-body">
+            <div class="list-group list-group-flush">
+                {% for appointment in upcoming_appointments %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ appointment.service.name }}</strong> for {{ appointment.customer_name }}
+                            <br>
+                            <small class="text-muted">with {{ appointment.employee.first_name }}</small>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">{{ appointment.appointment_time|date:"D, M d, h:i A" }}</span>
+                    </div>
+                {% empty %}
+                    <div class="list-group-item text-center">
+                        No upcoming appointments.
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom CSS for the dashboard cards -->
+    <style>
+        .card.shadow { box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15)!important; }
+        .card .border-left-primary { border-left: .25rem solid #4e73df!important; }
+        .card .border-left-success { border-left: .25rem solid #1cc88a!important; }
+        .card .border-left-info { border-left: .25rem solid #36b9cc!important; }
+        .card .border-left-warning { border-left: .25rem solid #f6c23e!important; }
+        .text-xs { font-size: .7rem; }
+        .font-weight-bold { font-weight: 700!important; }
+    </style>
+{% endblock %}
